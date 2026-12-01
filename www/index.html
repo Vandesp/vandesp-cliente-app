@@ -1199,7 +1199,7 @@ a.up{display:flex;align-items:center;text-decoration:none}
     const lista = $('ch-lista');
     if (DEMO) {
       lista.innerHTML = `<div class="bolha cliente">Oi! Tenho uma dúvida sobre a vistoria.<span class="hora">20/10, 09:12</span></div>
-        <div class="bolha equipe"><span class="quem">${esc(p.analista)}</span>Olá, Maria! Pode perguntar, estou aqui pra ajudar.<span class="hora">20/10, 09:15</span></div>`;
+        <div class="bolha equipe"><span class="quem">${esc(p.analista || 'Equipe Vandesp')}</span>Olá, Maria! Pode perguntar, estou aqui pra ajudar.<span class="hora">20/10, 09:15</span></div>`;
       return;
     }
     lista.innerHTML = '<div class="chat-vazio">Carregando…</div>';
@@ -1360,7 +1360,7 @@ a.up{display:flex;align-items:center;text-decoration:none}
       const naoAprovado = valor === 'nao';
       const atual = naoAprovado ? 1 : Number(valor);
       return {
-        id: 'demo', nome: 'Maria', banco: 'Caixa', imovel: 'Apartamento em Belo Horizonte', analista: 'Pammela Abreu',
+        id: 'demo', nome: 'Maria', banco: 'Caixa', imovel: 'Apartamento em Belo Horizonte', analista: '', // demo sem nome de funcionário (01/12/2026)
         etapaAtual: atual, naoAprovado, encerrado: false, pedidoDocumento: '', documentos, documentosImovel, paraAssinar,
         arquivosAprovacao: (atual >= 2 && !naoAprovado) ? arquivosAprovacao : [],
         itbi: atual >= 6 ? [{ id: 'demo-itbi', tipo: 'itbi', nome: 'Guia ITBI.pdf', url: '#', valor: 4250, vencimento: '30/10/2026', status: 'aguardando' },
